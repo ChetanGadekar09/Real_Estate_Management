@@ -1,5 +1,8 @@
 <script setup lang="ts">
 import { onMounted, ref } from "vue";
+// Import the formatter from your utils folder
+import { formatPrice } from "@/utils/formatters";
+
 const properties = ref<any[]>([]);
 const expandedId = ref<number | null>(null);
 
@@ -44,7 +47,7 @@ onMounted(async () => {
           <div class="card-footer">
             <div class="price-stack">
               <span class="price-label">ESTIMATED PRICE</span>
-              <span class="price-value">₹{{ p.price }}</span>
+              <span class="price-value">{{ formatPrice(p.price) }}</span>
             </div>
             <button class="enquire-btn" @click="emit('enquire', p.title)">
               Enquire
@@ -57,6 +60,7 @@ onMounted(async () => {
 </template>
 
 <style scoped>
+/* Styles remain exactly as you provided */
 .listings-container { padding: 60px 20px; max-width: 1400px; margin: 0 auto; }
 
 .grid-layout {
@@ -70,10 +74,10 @@ onMounted(async () => {
   border-radius: 24px;
   overflow: hidden;
   display: flex;
-  flex-direction: column; /* Allows footer to be pushed down */
+  flex-direction: column;
   box-shadow: 0 4px 20px rgba(0,0,0,0.05);
   border: 1px solid #f1f5f9;
-  height: 100%; /* Important for equal height cards */
+  height: 100%;
 }
 
 .image-box { position: relative; height: 240px; }
@@ -94,7 +98,7 @@ onMounted(async () => {
 .desc-text {
   font-size: 14px; line-height: 1.6; color: #64748b;
   display: -webkit-box;
-  -webkit-line-clamp: 3; /* Clips to exactly 3 lines */
+  -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
@@ -105,9 +109,8 @@ onMounted(async () => {
   font-size: 13px; font-weight: 700; cursor: pointer; padding: 5px 0;
 }
 
-/* FOOTER ALIGNMENT FIX */
 .card-footer {
-  margin-top: auto; /* Pushes this div to the very bottom of the flex card */
+  margin-top: auto;
   padding-top: 20px;
   border-top: 1px solid #f1f5f9;
   display: flex;

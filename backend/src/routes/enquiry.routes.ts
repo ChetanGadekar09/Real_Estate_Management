@@ -3,21 +3,29 @@ import pool from "../db";
 
 const router = Router();
 
-/* ADD ENQUIRY (PUBLIC) */
+/* -----------------------------
+   ADD ENQUIRY (PUBLIC)
+------------------------------ */
 router.post("/", async (req, res) => {
-  const { name, email, phone, message, property_title } = req.body;
+  try {
+    const { name, email, phone, message, property_title } = req.body;
 
-  await pool.query(
-    `INSERT INTO enquiries (name, email, phone, message, property_title)
-     VALUES ($1,$2,$3,$4,$5)`,
-    [name, email, phone, message, property_title]
-  );
+    await pool.query(
+      `INSERT INTO enquiries (name, email, phone, message, property_title)
+       VALUES ($1, $2, $3, $4, $5)`,
+      [name, email, phone, message, property_title]
+    );
 
-  res.json({ success: true });
+    res.json({ success: true });
+  } catch (err) {
+    console.error("Add enquiry error:", err);
+    res.status(500).json({ success: false });
+  }
 });
 
-
-/* GET ENQUIRIES (ADMIN) */
+/* -----------------------------
+   GET ENQUIRIES (ADMIN)
+------------------------------ */
 router.get("/", async (_req, res) => {
   try {
     const result = await pool.query(
@@ -25,6 +33,26 @@ router.get("/", async (_req, res) => {
     );
     res.json({ success: true, data: result.rows });
   } catch (err) {
+    console.error("Fetch enquiries error:", err);
+    res.status(500).json({ success: false });
+  }
+});
+
+/* -----------------------------
+   DELETE ENQUIRY (ADMIN)
+------------------------------ */
+router.delete("/:id", async (req, res) => {
+  try {
+    const { id } = req.params;
+
+    await pool.query(
+      "DELETE FROM enquiries WHERE id = $1",
+      [id]
+    );
+
+    res.json({ success: true });
+  } catch (err) {
+    console.error("Delete enquiry error:", err);
     res.status(500).json({ success: false });
   }
 });

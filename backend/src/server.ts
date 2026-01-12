@@ -2,7 +2,7 @@ import express from "express";
 import cors from "cors";
 import dotenv from "dotenv";
 
-import propertyRoutes from "./routes/property.routes";
+import propertyRoutes from "./routes/property.routes";2
 import enquiryRoutes from "./routes/enquiry.routes";
 import adminRoutes from "./routes/admin.routes";
 import aiRoutes from "./routes/ai.routes";   // ✅ NEW

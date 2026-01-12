@@ -1,5 +1,5 @@
 <script setup lang="ts">
-/* LOGIC PRESERVED */
+/* LOGIC PRESERVED 100% */
 import { ref } from "vue";
 const props = defineProps<{ propertyTitle: string }>();
 const form = ref({ name: "", email: "", phone: "", message: "" });
@@ -79,7 +79,7 @@ const submitEnquiry = async () => {
               <div class="form-row">
                 <div class="input-box">
                   <label>MESSAGE (OPTIONAL)</label>
-                  <textarea v-model="form.message" placeholder="Tell us about your requirements..." rows="3"></textarea>
+                  <textarea v-model="form.message" placeholder="Tell us about your requirements..." rows="4"></textarea>
                 </div>
               </div>
 
@@ -109,8 +109,8 @@ const submitEnquiry = async () => {
 
 <style scoped>
 .enquiry-section {
-  padding: 100px 40px;
-  background: #0f172a; /* Sophisticated dark theme */
+  padding: 120px 0;
+  background: #0f172a;
   color: white;
   border-radius: 60px 60px 0 0;
   margin-top: -60px;
@@ -118,73 +118,102 @@ const submitEnquiry = async () => {
   z-index: 5;
 }
 
-.enquiry-container { max-width: 1200px; margin: 0 auto; }
-.enquiry-grid-layout { display: grid; grid-template-columns: 1fr 1.2fr; gap: 80px; align-items: center; }
+.enquiry-container { 
+  max-width: 1400px; /* Increased to allow full spread */
+  margin: 0 auto; 
+  padding: 0 5%;
+}
+
+.enquiry-grid-layout { 
+  display: flex; /* Switched from Grid to Flex for better control */
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 100px; 
+}
 
 /* --- Info Content --- */
+.info-content {
+  flex: 1; /* Takes up only as much space as needed */
+  min-width: 400px;
+}
+
 .status-badge { background: rgba(99, 102, 241, 0.2); color: #818cf8; padding: 6px 14px; border-radius: 10px; font-size: 11px; font-weight: 800; display: inline-block; margin-bottom: 20px; }
-.form-title { font-size: 3rem; font-weight: 800; line-height: 1.1; margin-bottom: 20px; }
+.form-title { font-size: 3.5rem; font-weight: 800; line-height: 1.1; margin-bottom: 25px; }
 .property-highlight { color: #818cf8; }
-.form-sub { color: #94a3b8; font-size: 1.1rem; line-height: 1.6; margin-bottom: 40px; }
+.form-sub { color: #94a3b8; font-size: 1.2rem; line-height: 1.6; margin-bottom: 50px; }
 
-.contact-methods { display: flex; flex-direction: column; gap: 25px; }
-.c-item { display: flex; gap: 15px; align-items: center; }
-.c-icon { width: 45px; height: 45px; background: rgba(255,255,255,0.05); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 20px; }
-.c-item strong { display: block; color: white; font-size: 15px; }
-.c-item p { color: #64748b; font-size: 13px; }
+/* --- The Form Card (The Main Change) --- */
+.form-card-wrapper {
+  flex: 1.5; /* Gives the form more weight than the text */
+  width: 100%;
+}
 
-/* --- Form Card --- */
 .glass-form-card {
   background: rgba(255, 255, 255, 0.03);
   backdrop-filter: blur(20px);
-  padding: 50px;
+  padding: 60px; 
   border-radius: 40px;
   border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+  
+  /* CRITICAL: This ensures the form is never squashed */
+  min-width: 550px; 
+  width: 100%;
 }
 
-.form-group-flex { display: grid; grid-template-columns: 1.2fr 1fr; gap: 20px; }
-.input-box { margin-bottom: 25px; }
-.input-box label { display: block; font-size: 10px; font-weight: 800; color: #64748b; margin-bottom: 10px; letter-spacing: 1px; }
+/* Fix for Email & Phone Row */
+.form-group-flex { 
+  display: flex;
+  gap: 25px; 
+  width: 100%;
+  margin-bottom: 25px;
+}
+
+.form-group-flex .input-box {
+  flex: 1; /* Forces inputs to share space 50/50 */
+  margin-bottom: 0; /* Override default margin for this row */
+}
+
+.input-box { margin-bottom: 25px; width: 100%; }
+.input-box label { display: block; font-size: 11px; font-weight: 800; color: #64748b; margin-bottom: 12px; letter-spacing: 1.5px; }
 
 input, textarea {
-  width: 100%;
+  width: 100%; 
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.1);
-  padding: 16px;
-  border-radius: 14px;
+  padding: 18px;
+  border-radius: 16px;
   color: white;
   font-family: inherit;
-  transition: 0.3s;
+  font-size: 16px;
+  box-sizing: border-box; /* Ensures padding doesn't shrink the input */
 }
-
-input:focus, textarea:focus { outline: none; border-color: #818cf8; background: rgba(255,255,255,0.08); }
 
 .btn-submit-luxury {
   width: 100%;
-  padding: 20px;
+  padding: 22px;
   background: #6366f1;
   color: white;
   border: none;
-  border-radius: 18px;
-  font-weight: 700;
-  font-size: 16px;
+  border-radius: 20px;
+  font-weight: 800;
+  font-size: 18px;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  transition: 0.3s;
+  gap: 12px;
+  margin-top: 20px;
 }
-.btn-submit-luxury:hover { background: #4f46e5; transform: translateY(-3px); }
 
-/* --- Success State --- */
-.success-state-card { text-align: center; padding: 40px; background: rgba(255,255,255,0.03); border-radius: 40px; border: 1px solid rgba(255,255,255,0.1); }
-.success-icon-wrap { width: 80px; height: 80px; background: #059669; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 30px; }
-.btn-reset { margin-top: 25px; background: transparent; border: 1px solid #64748b; color: white; padding: 10px 20px; border-radius: 12px; cursor: pointer; }
+/* Mobile Responsiveness */
+@media (max-width: 1100px) {
+  .enquiry-grid-layout { flex-direction: column; align-items: stretch; gap: 60px; }
+  .glass-form-card { min-width: unset; padding: 40px 25px; }
+  .form-title { font-size: 2.8rem; }
+}
 
-@media (max-width: 900px) {
-  .enquiry-grid-layout { grid-template-columns: 1fr; }
-  .enquiry-section { padding: 60px 20px; }
-  .glass-form-card { padding: 30px; }
+@media (max-width: 600px) {
+  .form-group-flex { flex-direction: column; }
 }
 </style>

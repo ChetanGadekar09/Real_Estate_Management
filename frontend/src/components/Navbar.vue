@@ -40,7 +40,7 @@ const scrollToSection = (id: string) => {
         </a>
 
         <router-link to="/admin/login" class="partner-pill">
-          Partner Portal ↗
+          Admin Portal ↗
         </router-link>
       </div>
     </div>
