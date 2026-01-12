@@ -5,6 +5,7 @@ import dotenv from "dotenv";
 import propertyRoutes from "./routes/property.routes";
 import enquiryRoutes from "./routes/enquiry.routes";
 import adminRoutes from "./routes/admin.routes";
+import aiRoutes from "./routes/ai.routes";   // ✅ NEW
 
 dotenv.config();
 
@@ -22,6 +23,7 @@ app.get("/", (_req, res) => {
 app.use("/api/properties", propertyRoutes);
 app.use("/api/enquiries", enquiryRoutes);
 app.use("/api/admin", adminRoutes);
+app.use("/api/ai", aiRoutes);               // ✅ NEW
 
 const PORT = 5000;
 app.listen(PORT, () => {
